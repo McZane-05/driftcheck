@@ -19,13 +19,13 @@ Per-column p-values use a Bonferroni correction.
 Python 3.10 or later.
 
 ```
-pip install driftcheck
+pip install driftcheck-gui
 ```
 
 From source:
 
 ```
-git clone https://github.com/YOUR-USERNAME/driftcheck
+git clone https://github.com/McZane-05/driftcheck
 cd driftcheck
 pip install -e ".[dev]"
 ```
