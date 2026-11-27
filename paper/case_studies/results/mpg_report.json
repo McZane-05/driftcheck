@@ -1,0 +1,100 @@
+{
+  "created": "2026-11-27T10:57:51.380881+00:00",
+  "reference_file": "mpg_reference.csv",
+  "current_file": "mpg_current.csv",
+  "settings": {
+    "seed": 42,
+    "alpha": 0.05,
+    "psi_bins": 10,
+    "psi_threshold": 0.2,
+    "mmd_permutations": 200,
+    "mmd_max_rows": 1000,
+    "classifier_folds": 5,
+    "auc_threshold": 0.6
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "packages": {
+      "driftcheck-gui": "0.1.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "n_reference": 214,
+  "n_current": 178,
+  "mmd": {
+    "statistic": 0.0806059115546186,
+    "p_value": 0.004975124378109453,
+    "drift": true
+  },
+  "domain_classifier": {
+    "auc": 0.8147642549616718,
+    "drift": true
+  },
+  "features": [
+    {
+      "name": "cylinders",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.25170639504357867,
+      "p_value": 6.479246840431419e-06,
+      "psi": 0.2615061075471242,
+      "importance": 0.03185324611156638,
+      "drift": true
+    },
+    {
+      "name": "displacement",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.31087892470860023,
+      "p_value": 7.91914067959634e-09,
+      "psi": 0.5357086810765843,
+      "importance": 0.22657050041164623,
+      "drift": true
+    },
+    {
+      "name": "horsepower",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.27223564002940254,
+      "p_value": 7.565774802841625e-07,
+      "psi": 0.8012343283203758,
+      "importance": 0.23832498420125214,
+      "drift": true
+    },
+    {
+      "name": "weight",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.2530715110784417,
+      "p_value": 5.661365646221626e-06,
+      "psi": 1.4236673398786541,
+      "importance": 0.24981652347835687,
+      "drift": true
+    },
+    {
+      "name": "acceleration",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.22209387797962826,
+      "p_value": 0.00010604248255823748,
+      "psi": 0.42798088637515963,
+      "importance": 0.2064685047606036,
+      "drift": true
+    },
+    {
+      "name": "origin",
+      "kind": "categorical",
+      "test_name": "Chi2",
+      "statistic": 12.813516767689212,
+      "p_value": 0.0016503656924398665,
+      "psi": 0.13327764894697414,
+      "importance": 0.046966241036574895,
+      "drift": true
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "created": "2026-11-27T10:57:49.601285+00:00",
+  "reference_file": "wine_reference.csv",
+  "current_file": "wine_current.csv",
+  "settings": {
+    "seed": 42,
+    "alpha": 0.05,
+    "psi_bins": 10,
+    "psi_threshold": 0.2,
+    "mmd_permutations": 200,
+    "mmd_max_rows": 1000,
+    "classifier_folds": 5,
+    "auc_threshold": 0.6
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "packages": {
+      "driftcheck-gui": "0.1.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "n_reference": 1599,
+  "n_current": 4898,
+  "mmd": {
+    "statistic": 0.41077895466410697,
+    "p_value": 0.004975124378109453,
+    "drift": true
+  },
+  "domain_classifier": {
+    "auc": 0.9984722740402012,
+    "drift": true
+  },
+  "features": [
+    {
+      "name": "fixed acidity",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.43481902608076556,
+      "p_value": 6.605104426722075e-206,
+      "psi": 1.5365764926134298,
+      "importance": 0.0447104161292248,
+      "drift": true
+    },
+    {
+      "name": "volatile acidity",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.6614575871863566,
+      "p_value": 2.036e-321,
+      "psi": 2.8794827911901555,
+      "importance": 0.11322723268553693,
+      "drift": true
+    },
+    {
+      "name": "citric acid",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.3174645188359098,
+      "p_value": 4.655929132499859e-108,
+      "psi": 1.1481521117361013,
+      "importance": 0.01540730040467704,
+      "drift": true
+    },
+    {
+      "name": "residual sugar",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.4945926289680336,
+      "p_value": 1.9591354450686298e-269,
+      "psi": 2.0901247889589305,
+      "importance": 0.039808809082630646,
+      "drift": true
+    },
+    {
+      "name": "chlorides",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.8339449344488734,
+      "p_value": 1.73e-322,
+      "psi": 4.335976217597864,
+      "importance": 0.2692608878571424,
+      "drift": true
+    },
+    {
+      "name": "free sulfur dioxide",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.5410086847358406,
+      "p_value": 3.42e-321,
+      "psi": 1.7916971770601884,
+      "importance": 0.045435886515593146,
+      "drift": true
+    },
+    {
+      "name": "total sulfur dioxide",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.7778058254559366,
+      "p_value": 7.86e-322,
+      "psi": 4.814561059557505,
+      "importance": 0.31587723503720205,
+      "drift": true
+    },
+    {
+      "name": "density",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.4898323548992314,
+      "p_value": 5.171925356928317e-264,
+      "psi": 1.3258734549794586,
+      "importance": 0.06634205205227885,
+      "drift": true
+    },
+    {
+      "name": "pH",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.3593833273194685,
+      "p_value": 4.098994735432171e-139,
+      "psi": 0.6717005725559368,
+      "importance": 0.02137029685864917,
+      "drift": true
+    },
+    {
+      "name": "sulphates",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.5257545357436801,
+      "p_value": 1.53747755567818e-306,
+      "psi": 1.5802931583412214,
+      "importance": 0.059402097305145146,
+      "drift": true
+    },
+    {
+      "name": "alcohol",
+      "kind": "numeric",
+      "test_name": "KS",
+      "statistic": 0.0937417245517117,
+      "p_value": 1.132283112957225e-09,
+      "psi": 0.1573546512984274,
+      "importance": 0.009157786071919858,
+      "drift": true
+    }
+  ]
+}
