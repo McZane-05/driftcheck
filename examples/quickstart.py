@@ -1,18 +1,15 @@
-"""Use driftcheck from code, without the GUI.
+"""Use driftcheck from code, without the window.
 
 Run make_example_data.py first.
 """
 from pathlib import Path
 
-import pandas as pd
-
-from driftcheck import Settings, run_analysis
+from driftcheck import check_drift
 
 here = Path(__file__).parent
-reference = pd.read_csv(here / "reference.csv")
-current = pd.read_csv(here / "current.csv")
+table, summary = check_drift(here / "reference.csv", here / "current.csv")
 
-report = run_analysis(reference, current, Settings(seed=42))
-print(report.to_frame().to_string())
-print("Drifted features:", report.drifted_features)
-print(f"Domain classifier AUC: {report.classifier_auc:.3f}")
+print(table.round(4).to_string(index=False))
+print(summary["columns_changed"], "of", summary["columns_total"], "columns changed")
+print(f"Domain classifier AUC: {summary['classifier_auc']:.3f}")
+print(f"MMD p-value: {summary['mmd_p']:.4f}")

@@ -20,9 +20,9 @@ from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.metrics import accuracy_score, mean_absolute_error
 from sklearn.model_selection import train_test_split
 
-from driftcheck import Settings, run_analysis
-from driftcheck.core.detectors import is_numeric
-from driftcheck.io.files import export_json, export_script
+import json
+
+from driftcheck import check_drift
 
 HERE = Path(__file__).parent
 DATA = HERE / "data"
@@ -54,11 +54,11 @@ plt.rcParams.update(
 )
 
 
-def psi_chart(report, title, path):
-    df = report.to_frame().sort_values("psi")
+def psi_chart(table, title, path):
+    df = table.sort_values("psi")
     fig, ax = plt.subplots(figsize=(5.2, 0.32 * len(df) + 1.0))
-    ax.barh(df["name"], df["psi"], color=REF_C, height=0.6, edgecolor="white", linewidth=1)
-    thr = report.settings.psi_threshold
+    ax.barh(df["column"], df["psi"], color=REF_C, height=0.6, edgecolor="white", linewidth=1)
+    thr = 0.2
     ax.axvline(thr, color=INK2, linewidth=1, linestyle="--")
     ax.set_ylim(-0.6, len(df) + 0.1)
     ax.text(thr, len(df) - 0.35, f" drift threshold ({thr})", color=INK2, fontsize=8, va="center")
@@ -76,7 +76,7 @@ def dist_grid(ref, cur, features, labels, title, path):
     fig, axes = plt.subplots(rows, cols, figsize=(2.6 * cols, 2.1 * rows), squeeze=False)
     for ax, f in zip(axes.flat, features):
         a, b = ref[f].dropna(), cur[f].dropna()
-        if is_numeric(a):
+        if pd.api.types.is_numeric_dtype(a):
             bins = np.histogram_bin_edges(pd.concat([a, b]), bins=30)
             ax.hist(a, bins=bins, density=True, color=REF_C, alpha=0.25)
             ax.hist(a, bins=bins, density=True, histtype="step", color=REF_C, linewidth=1.5, label=labels[0])
@@ -108,24 +108,38 @@ def save_case(name, ref, cur, title, labels, impact):
     ref_path, cur_path = OUT / f"{name}_reference.csv", OUT / f"{name}_current.csv"
     ref.to_csv(ref_path, index=False)
     cur.to_csv(cur_path, index=False)
-    settings = Settings(seed=SEED)
-    report = run_analysis(ref, cur, settings)
-    table = report.to_frame()
+    table, summary = check_drift(ref_path, cur_path)
+    table = table.sort_values("psi", ascending=False).reset_index(drop=True)
     table.to_csv(OUT / f"{name}_results.csv", index=False)
-    export_json(report, OUT / f"{name}_report.json", ref_path.name, cur_path.name)
-    export_script(report, OUT / f"{name}_reproduce.py", ref_path.name, cur_path.name)
-    psi_chart(report, f"{title}: shift per feature", OUT / f"{name}_psi.png")
-    top = table["name"].head(6).tolist()
+    report = {
+        "reference_file": ref_path.name,
+        "current_file": cur_path.name,
+        "seed": 42,
+        "columns": table.to_dict(orient="records"),
+        "classifier_auc": float(summary["classifier_auc"]),
+        "mmd_p_value": float(summary["mmd_p"]),
+        "importance": {k: float(v) for k, v in summary["importance"].items()},
+    }
+    (OUT / f"{name}_report.json").write_text(json.dumps(report, indent=2, default=str))
+    (OUT / f"{name}_reproduce.py").write_text(
+        "from driftcheck import check_drift\n\n"
+        f"table, summary = check_drift({ref_path.name!r}, {cur_path.name!r})\n"
+        "print(table.round(4).to_string(index=False))\n"
+        "print('Classifier AUC:', round(summary['classifier_auc'], 3))\n"
+        "print('MMD p-value:', round(summary['mmd_p'], 4))\n"
+    )
+    psi_chart(table, f"{title}: shift per feature", OUT / f"{name}_psi.png")
+    top = table["column"].head(6).tolist()
     dist_grid(ref, cur, top, labels, f"{title}: most shifted features", OUT / f"{name}_distributions.png")
     return {
         "case": name,
         "n_reference": len(ref),
         "n_current": len(cur),
         "features": len(table),
-        "drifted": len(report.drifted_features),
-        "drifted_names": ", ".join(report.drifted_features),
-        "mmd_p": round(report.mmd_p_value, 4),
-        "classifier_auc": round(report.classifier_auc, 3),
+        "drifted": int(table["changed"].sum()),
+        "drifted_names": ", ".join(table.loc[table["changed"], "column"]),
+        "mmd_p": round(summary["mmd_p"], 4),
+        "classifier_auc": round(summary["classifier_auc"], 3),
         **impact,
     }
 

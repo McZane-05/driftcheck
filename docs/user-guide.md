@@ -2,43 +2,44 @@
 
 ## What you need
 
-Two tables with the same columns, saved as CSV or Excel:
+Two CSV files with the same columns:
 
-- **Reference data**: the data your model was trained on.
+- **Old data**: the data your model was trained on.
 - **New data**: the data you want to check.
 
 Columns that appear in only one file are ignored.
 
-## Running an analysis
+## Running a check
 
-1. Click **Load reference data** and choose the first file.
-2. Click **Load new data** and choose the second file.
-3. Change the seed if you want. The same seed always gives the same results.
-4. Click **Run analysis**. The progress bar shows each step, and the window stays usable while it runs.
+1. Under **Step 1**, click **Choose file...** and pick the old data.
+2. Under **Step 2**, click **Choose file...** and pick the new data.
+3. Click **Check for drift**. The progress bar moves while it works, and the window stays usable. It takes a few seconds.
 
 ## Reading the results
 
-The line above the table gives the overall answer:
+The line at the top gives the answer: **Drift detected** in red or **No drift detected** in green, with the column that gave the new data away most.
 
-- **Features drifted**: how many columns changed.
-- **MMD p-value**: below 0.05 means the data as a whole has changed.
-- **Domain classifier AUC**: how easily a model can tell old rows from new ones. Around 0.5 means no drift. Above 0.6 counts as drift.
+The three tiles underneath:
 
-The table has one row per column, sorted by PSI with the largest shift first:
+- **Columns changed**: how many columns were flagged.
+- **Classifier AUC**: how easily a model can tell old rows from new ones. About 0.5 means it can't, so nothing changed. Above 0.6 counts as drift.
+- **MMD p-value**: compares whole rows. Below 0.05 means the data changed as a whole.
 
-- **test / p_value**: KS test for numbers, chi-square for categories, after Bonferroni correction.
-- **psi**: below 0.1 is stable, 0.1–0.2 is a moderate shift, above 0.2 is a large shift.
-- **importance**: how much the domain classifier relied on this column. High values point to the columns driving the drift.
-- **drift**: YES if either the test or PSI flags the column.
+The table has one row per column, the biggest change first. Changed columns are shown in red.
 
-Click a row to compare the old and new distributions of that column.
+- **Test**: KS for number columns, chi-square for text columns.
+- **p-value**: below 0.05 means the column changed.
+- **PSI**: the size of the change. Below 0.1 is stable, 0.1 to 0.2 is a moderate shift, above 0.2 is a large shift.
+- **Drift**: Yes if either the p-value or the PSI flags the column.
 
-## Exporting
+Click a row to see that column's old values (blue) and new values (orange) in the chart.
 
-- **Export JSON report**: all results, settings, file names and package versions.
-- **Export Python script**: a script that reruns the same analysis without the GUI.
+## Saving
+
+- **Save report (JSON)**: every result, the file names and the random seed.
+- **Save as Python script**: a script that reruns the same check without the window.
 
 ## Common problems
 
-- *"The two datasets have no columns in common"*: check that the column names match exactly, including capitals.
-- *Slow on large files*: MMD uses at most 1000 rows from each file. The domain classifier uses all rows, so very large files take longer.
+- *"Could not read the files"*: check that both files are CSV files and open correctly in Excel.
+- *A column is missing from the results*: its name must be spelled exactly the same in both files, including capitals.
