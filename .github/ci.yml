@@ -22,4 +22,4 @@ jobs:
       - name: Test with coverage (core and io must be at least 70%)
         run: |
           python -m coverage run --source=src/driftcheck -m pytest -q
-          python -m coverage report -m --omit="*/gui/*,*__main__*" --fail-under=70
+          python -m coverage report -m --omit="*/window.py,*__main__*" --fail-under=70
