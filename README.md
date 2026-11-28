@@ -1,6 +1,6 @@
 # driftcheck
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24585169.svg)](https://doi.org/10.5281/zenodo.24585169) [![PyPI](https://img.shields.io/pypi/v/driftcheck-gui)](https://pypi.org/project/driftcheck-gui/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24636432.svg)](https://doi.org/10.5281/zenodo.24636432) [![PyPI](https://img.shields.io/pypi/v/driftcheck-gui)](https://pypi.org/project/driftcheck-gui/)
 
 driftcheck tells you whether new data has drifted away from the data a model was trained on. Load two CSV files, press Check for drift, and it shows which columns changed and how much. It runs offline, so sensitive data never leaves your computer.
 
@@ -71,4 +71,4 @@ python -m coverage report --omit="*/window.py,*__main__*"
 
 ## License
 
-MIT. See `LICENSE`. To cite this software, use DOI [10.5281/zenodo.24585169](https://doi.org/10.5281/zenodo.24585169) or see `CITATION.cff`.
+MIT. See `LICENSE`. To cite this software, use DOI [10.5281/zenodo.24636432](https://doi.org/10.5281/zenodo.24636432) or see `CITATION.cff`.
