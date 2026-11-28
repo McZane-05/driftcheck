@@ -1,6 +1,8 @@
 # driftcheck
 
-driftcheck tells you whether new data has drifted away from the data a model was trained on. Load two CSV or Excel files, press Run, and it shows which columns changed and how much. It runs offline, so sensitive data never leaves your computer.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24585169.svg)](https://doi.org/10.5281/zenodo.24585169) [![PyPI](https://img.shields.io/pypi/v/driftcheck-gui)](https://pypi.org/project/driftcheck-gui/)
+
+driftcheck tells you whether new data has drifted away from the data a model was trained on. Load two CSV files, press Check for drift, and it shows which columns changed and how much. It runs offline, so sensitive data never leaves your computer.
 
 Tests it runs:
 
@@ -12,7 +14,7 @@ Tests it runs:
 | MMD permutation test | whole dataset | whether the joint distribution changed |
 | Domain classifier | whole dataset | AUC of a model that tries to tell old rows from new (0.5 = no drift) |
 
-Per-column p-values use a Bonferroni correction.
+A column counts as drifted if its p-value is below 0.05 or its PSI is above 0.2.
 
 ## Installation
 
@@ -38,16 +40,16 @@ Open the app:
 driftcheck
 ```
 
-or `python -m driftcheck`. Then load the reference data, load the new data, and click **Run analysis**. Click a row in the table to see that column's distribution plot.
+or `python -m driftcheck`. Choose the old data, choose the new data, and click **Check for drift**. Click a row in the table to compare that column's old and new values in a chart.
 
 From Python:
 
 ```python
-import pandas as pd
-from driftcheck import Settings, run_analysis
+from driftcheck import check_drift
 
-report = run_analysis(pd.read_csv("reference.csv"), pd.read_csv("current.csv"), Settings(seed=42))
-print(report.to_frame())
+table, summary = check_drift("reference.csv", "current.csv")
+print(table)                       # one row per column: test, p-value, PSI, changed
+print(summary["classifier_auc"], summary["mmd_p"])
 ```
 
 Example data: `python examples/make_example_data.py`, then `python examples/quickstart.py`.
@@ -58,15 +60,15 @@ _Add screenshots of the main window to `docs/` and link them here._
 
 ## Reproducibility
 
-Every random step uses one seed, set in the window or in `Settings(seed=...)`. Settings are saved to `~/.driftcheck_settings.json`. **Export JSON report** saves results, settings and package versions. **Export Python script** writes a script that reruns the same analysis without the GUI.
+Every random step uses the same seed (42), so the same two files always give the same results. **Save report (JSON)** saves every result together with the file names and the seed. **Save as Python script** writes a script that reruns the same analysis without the window.
 
 ## Running the tests
 
 ```
 python -m coverage run --source=src/driftcheck -m pytest
-python -m coverage report --omit="*/gui/*,*__main__*"
+python -m coverage report --omit="*/window.py,*__main__*"
 ```
 
 ## License
 
-MIT. See `LICENSE`. To cite this software, see `CITATION.cff`.
+MIT. See `LICENSE`. To cite this software, use DOI [10.5281/zenodo.24585169](https://doi.org/10.5281/zenodo.24585169) or see `CITATION.cff`.
