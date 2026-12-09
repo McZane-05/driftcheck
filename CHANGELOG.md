@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 (2026-12-12)
+
+- One multiple-testing correction across every test (all columns plus the two whole-row tests): Holm by default, Benjamini-Hochberg or none as options (`check_drift(..., correction="holm")`)
+- Domain classifier now trains on one half and scores the other half, and reports a p-value (one-sided Mann-Whitney test on the held-out scores) instead of using a fixed AUC of 0.6
+- MMD uses 1,000 permutations (smallest possible p about 0.001); Gaussian kernel with the median-distance bandwidth
+- Number columns with 10 or fewer distinct values use the chi-square test instead of KS
+- PSI is shown as an effect size in words (small, moderate, large) and no longer flags columns on its own
+- Window: drifted rows stay red when selected and carry a warning sign, a Direction column, dashed lines at the old and new averages on the chart, progress bar empty until a check starts
+- `check_drift` accepts pandas tables as well as file names
+- 19 tests, including checks against scipy and a simulated false-alarm test
+- Validation experiments in `paper/validation/`
+
 ## 0.2.0 (2026-11-28)
 
 - Rewritten engine (`driftcheck/engine.py`): one `check_drift(old_file, new_file)` function running KS or chi-square, PSI, a domain classifier and an MMD permutation test

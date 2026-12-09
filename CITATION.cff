@@ -1,11 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "driftcheck: an offline desktop tool for detecting dataset shift"
-version: 0.2.0
-date-released: 2026-11-28
+version: 0.3.0
+date-released: 2026-12-12
 license: MIT
 authors:
-  - given-names: "McZane"
+  - family-names: "El Zein"
+    given-names: "Haidar"
     affiliation: "Lebanese American University"
 repository-code: "https://github.com/McZane-05/driftcheck"
 doi: 10.5281/zenodo.24636432

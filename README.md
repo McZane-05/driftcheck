@@ -1,20 +1,22 @@
-# driftcheck
+# Driftcheck
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24636432.svg)](https://doi.org/10.5281/zenodo.24636432) [![PyPI](https://img.shields.io/pypi/v/driftcheck-gui)](https://pypi.org/project/driftcheck-gui/)
 
-driftcheck tells you whether new data has drifted away from the data a model was trained on. Load two CSV files, press Check for drift, and it shows which columns changed and how much. It runs offline, so sensitive data never leaves your computer.
+Driftcheck tells you whether new data has drifted away from the data a model was trained on. Load two CSV files, press **Check for drift**, and it shows whether the data changed, which columns changed, which way and by how much. It runs offline, so sensitive data never leaves your computer.
 
-Tests it runs:
+![The Driftcheck window](docs/screenshot.png)
 
-| Test | Level | What it measures |
+## What it runs
+
+| Test | Level | What it answers |
 |---|---|---|
-| Kolmogorov–Smirnov | per numeric column | difference between the two distributions |
-| Chi-square | per categorical column | difference in category frequencies |
-| Population Stability Index | per column | size of the shift (above 0.2 counts as drift) |
-| MMD permutation test | whole dataset | whether the joint distribution changed |
-| Domain classifier | whole dataset | AUC of a model that tries to tell old rows from new (0.5 = no drift) |
+| Kolmogorov–Smirnov | each number column | did the column's distribution change? |
+| Chi-square | each text column, and number columns with 10 or fewer distinct values | did the share of each category change? |
+| Population Stability Index | each column | how big is the change? (small below 0.1, moderate 0.1–0.2, large above 0.2) |
+| Domain classifier | whole rows | can a random forest tell old rows from new ones? (held-out AUC and p-value) |
+| MMD permutation test | whole rows | did whole rows change, including how columns relate? |
 
-A column counts as drifted if its p-value is below 0.05 or its PSI is above 0.2.
+All p-values (every column plus the two whole-row tests) go through one Holm correction, so on unchanged data the chance of a false "Drift detected" stays at about 5%. Benjamini-Hochberg or no correction can be chosen in Python. PSI describes the size of a change; it does not flag columns on its own.
 
 ## Installation
 
@@ -47,20 +49,22 @@ From Python:
 ```python
 from driftcheck import check_drift
 
-table, summary = check_drift("reference.csv", "current.csv")
-print(table)                       # one row per column: test, p-value, PSI, changed
-print(summary["classifier_auc"], summary["mmd_p"])
+table, summary = check_drift("reference.csv", "current.csv")              # Holm correction by default
+print(table)            # one row per column: test, p-value, corrected p-value, PSI, size, averages, changed
+print(summary["drift"], summary["classifier_auc"], summary["mmd_p_adjusted"])
+
+table, summary = check_drift("reference.csv", "current.csv", correction="bh")   # or "none"
 ```
 
 Example data: `python examples/make_example_data.py`, then `python examples/quickstart.py`.
 
-## Screenshots
+## Validation
 
-_Add screenshots of the main window to `docs/` and link them here._
+`paper/validation/run_validation.py` measures the false-alarm rate on 200 random splits of unchanged data and the detection rate for synthetic shifts of growing size; `paper/case_studies/run_cases.py` reproduces the case studies in the paper. Results are saved next to the scripts.
 
 ## Reproducibility
 
-Every random step uses the same seed (42), so the same two files always give the same results. **Save report (JSON)** saves every result together with the file names and the seed. **Save as Python script** writes a script that reruns the same analysis without the window.
+Every random step uses the same seed (42), so the same two files always give the same results. **Save report (JSON)** saves every result together with the file names, the correction and the seed. **Save as Python script** writes a script that reruns the same analysis without the window.
 
 ## Running the tests
 
