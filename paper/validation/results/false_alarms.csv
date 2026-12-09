@@ -1,0 +1,13 @@
+,100,300,1000,2449
+v0.2.0: any column p < 0.05,28.0,29.0,32.0,23.0
+v0.2.0: any column PSI > 0.2,99.5,0.5,0.0,0.0
+v0.2.0: CV AUC > 0.6,3.5,0.0,0.0,0.0
+v0.2.0: MMD p < 0.05,5.0,4.0,5.0,3.5
+v0.2.0: overall verdict,99.5,30.5,35.5,24.0
+"v0.3.0, no correction: any column",28.0,29.0,32.0,23.0
+"v0.3.0, no correction: overall verdict",28.5,34.0,37.0,30.0
+"v0.3.0, Holm: any column",2.5,0.5,4.0,3.0
+"v0.3.0, Holm: classifier",0.0,0.5,1.0,0.0
+"v0.3.0, Holm: MMD",1.0,0.0,0.0,0.0
+"v0.3.0, Holm: overall verdict",3.0,1.0,5.0,3.0
+"v0.3.0, BH: overall verdict",3.0,1.0,5.0,3.0

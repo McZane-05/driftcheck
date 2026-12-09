@@ -2,5 +2,5 @@
 
 from driftcheck.engine import check_drift                     # so users can write: from driftcheck import check_drift
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 __all__ = ["check_drift", "__version__"]

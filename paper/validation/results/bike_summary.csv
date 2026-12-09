@@ -1,0 +1,14 @@
+,value
+rows_old,365
+rows_new,366
+columns_changed,0
+columns_total,10
+classifier_auc,0.5743677028277941
+classifier_p_adjusted,0.08313940049862668
+mmd_p_adjusted,1.0
+drift,False
+mae_old_holdout,413.97590909090917
+mae_new,2108.566475409836
+mean_cnt_old,3405.7616438356163
+mean_cnt_new,5599.934426229508
+cnt_flagged_when_included,True

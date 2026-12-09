@@ -1,4 +1,4 @@
-# driftcheck user guide
+# Driftcheck user guide
 
 ## What you need
 
@@ -22,17 +22,24 @@ The line at the top gives the answer: **Drift detected** in red or **No drift de
 The three tiles underneath:
 
 - **Columns changed**: how many columns were flagged.
-- **Classifier AUC**: how easily a model can tell old rows from new ones. About 0.5 means it can't, so nothing changed. Above 0.6 counts as drift.
-- **MMD p-value**: compares whole rows. Below 0.05 means the data changed as a whole.
+- **Classifier AUC**: how easily a model can tell old rows from new ones, measured on rows it did not train on. About 0.5 means it can't. The line under it gives the corrected p-value; the number turns red when it is below 0.05.
+- **MMD p-value**: compares whole rows, after correction. Below 0.05 means the data changed as a whole.
 
-The table has one row per column, the biggest change first. Changed columns are shown in red.
+All p-values in the window are corrected together (Holm), because checking many columns at once would otherwise raise false alarms. On data that has not changed, a false "Drift detected" happens about 5% of the time.
 
-- **Test**: KS for number columns, chi-square for text columns.
-- **p-value**: below 0.05 means the column changed.
-- **PSI**: the size of the change. Below 0.1 is stable, 0.1 to 0.2 is a moderate shift, above 0.2 is a large shift.
-- **Drift**: Yes if either the p-value or the PSI flags the column.
+The table has one row per column, the biggest change first. Changed columns are shown in red with a ⚠ sign, also when the row is selected.
 
-Click a row to see that column's old values (blue) and new values (orange) in the chart.
+- **Test**: KS for number columns, chi-square for text columns and for number columns with 10 or fewer different values.
+- **p (adj.)**: the corrected p-value. Below 0.05 means the column changed.
+- **Change (PSI)**: the size of the change in words. Small is below 0.1, moderate is 0.1 to 0.2, large is above 0.2. With big files a column can be flagged even when the change is small: the change is real but may not matter.
+- **Direction**: whether the new values are higher or lower on average (number columns only).
+- **Drift**: ⚠ Yes if the corrected p-value is below 0.05.
+
+Click a row to see that column's old values (blue) and new values (orange) in the chart. The dashed lines mark the old and new averages.
+
+## Limits
+
+Driftcheck compares the input data only (covariate shift). It cannot see a change in how the inputs relate to the outcome (concept shift) unless the outcome column is in both files.
 
 ## Saving
 

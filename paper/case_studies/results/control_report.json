@@ -8,6 +8,10 @@
       "test": "KS",
       "p_value": 0.9895095736340395,
       "psi": 0.010664414686706999,
+      "size": "small",
+      "old_mean": 6.8536749693752546,
+      "new_mean": 6.855900367496939,
+      "p_adjusted": 1.0,
       "changed": false
     },
     {
@@ -15,6 +19,10 @@
       "test": "KS",
       "p_value": 0.899664494296602,
       "psi": 0.00995051094176052,
+      "size": "small",
+      "old_mean": 0.9940000000000002,
+      "new_mean": 0.994054752960392,
+      "p_adjusted": 1.0,
       "changed": false
     },
     {
@@ -22,6 +30,10 @@
       "test": "KS",
       "p_value": 0.6872046456645945,
       "psi": 0.00916536156980606,
+      "size": "small",
+      "old_mean": 0.3359534503879134,
+      "new_mean": 0.33242956308697424,
+      "p_adjusted": 1.0,
       "changed": false
     },
     {
@@ -29,6 +41,10 @@
       "test": "KS",
       "p_value": 0.050176023222855075,
       "psi": 0.008293663144292656,
+      "size": "small",
+      "old_mean": 0.27530828909759086,
+      "new_mean": 0.28117394855042877,
+      "p_adjusted": 0.652288301897116,
       "changed": false
     },
     {
@@ -36,6 +52,10 @@
       "test": "KS",
       "p_value": 0.8028953020744025,
       "psi": 0.008084761058588118,
+      "size": "small",
+      "old_mean": 138.1243364638628,
+      "new_mean": 138.59697835851367,
+      "p_adjusted": 1.0,
       "changed": false
     },
     {
@@ -43,6 +63,10 @@
       "test": "KS",
       "p_value": 0.8447500093965922,
       "psi": 0.007248323249858391,
+      "size": "small",
+      "old_mean": 0.04609146590445079,
+      "new_mean": 0.04545324622294814,
+      "p_adjusted": 1.0,
       "changed": false
     },
     {
@@ -50,6 +74,10 @@
       "test": "KS",
       "p_value": 0.7807664768609821,
       "psi": 0.006806944194673161,
+      "size": "small",
+      "old_mean": 6.374316047366272,
+      "new_mean": 6.408513679052675,
+      "p_adjusted": 1.0,
       "changed": false
     },
     {
@@ -57,6 +85,10 @@
       "test": "KS",
       "p_value": 0.24044838784298897,
       "psi": 0.0065488997724140775,
+      "size": "small",
+      "old_mean": 3.1847366271947735,
+      "new_mean": 3.191796651694569,
+      "p_adjusted": 1.0,
       "changed": false
     },
     {
@@ -64,6 +96,10 @@
       "test": "KS",
       "p_value": 0.6872046456645945,
       "psi": 0.004166345487706432,
+      "size": "small",
+      "old_mean": 35.353409554920376,
+      "new_mean": 35.26276031033075,
+      "p_adjusted": 1.0,
       "changed": false
     },
     {
@@ -71,6 +107,10 @@
       "test": "KS",
       "p_value": 0.7580082792362735,
       "psi": 0.002566516771578564,
+      "size": "small",
+      "old_mean": 10.514548795426705,
+      "new_mean": 10.5139853001225,
+      "p_adjusted": 1.0,
       "changed": false
     },
     {
@@ -78,22 +118,26 @@
       "test": "KS",
       "p_value": 0.899664494296602,
       "psi": 0.0020411760038457905,
+      "size": "small",
+      "old_mean": 0.49121273989383424,
+      "new_mean": 0.48848101265822785,
+      "p_adjusted": 1.0,
       "changed": false
     }
   ],
-  "classifier_auc": 0.3526708562979467,
-  "mmd_p_value": 0.7611940298507462,
+  "classifier_auc": 0.49463818860877684,
+  "mmd_p_value": 0.5564435564435565,
   "importance": {
-    "fixed acidity": 0.08354195578092337,
-    "volatile acidity": 0.08432526374423299,
-    "citric acid": 0.08543779970723989,
-    "residual sugar": 0.09622932392513278,
-    "chlorides": 0.09075491035345028,
-    "free sulfur dioxide": 0.09321382667527808,
-    "total sulfur dioxide": 0.10117577198706126,
-    "density": 0.10148123001458939,
-    "pH": 0.09192986118041084,
-    "sulphates": 0.08974104523582144,
-    "alcohol": 0.08216901139585976
+    "fixed acidity": 0.08521778475989979,
+    "volatile acidity": 0.08557469916749691,
+    "citric acid": 0.08489535149816019,
+    "residual sugar": 0.09618949100007443,
+    "chlorides": 0.0919998118398752,
+    "free sulfur dioxide": 0.09443699647352694,
+    "total sulfur dioxide": 0.09944505947151444,
+    "density": 0.1025969926054168,
+    "pH": 0.09146636004234242,
+    "sulphates": 0.08764540937235551,
+    "alcohol": 0.08053204376933736
   }
 }

@@ -1,4 +1,4 @@
 case,n_reference,n_current,features,drifted,drifted_names,mmd_p,classifier_auc,model,metric,score_reference_holdout,score_new_data
-wine,1599,4898,11,11,"total sulfur dioxide, chlorides, volatile acidity, residual sugar, free sulfur dioxide, sulphates, fixed acidity, density, citric acid, pH, alcohol",0.005,0.997,"random forest, good wine (quality>=6)",accuracy,0.794,0.66
-mpg,214,178,6,6,"weight, horsepower, displacement, acceleration, cylinders, origin",0.005,0.763,random forest regression of fuel economy (mpg),mean absolute error (mpg),1.65,5.17
-control,2449,2449,11,0,,0.7612,0.353,none,,,
+wine,1599,4898,11,11,"total sulfur dioxide, chlorides, volatile acidity, residual sugar, free sulfur dioxide, sulphates, fixed acidity, density, citric acid, pH, alcohol",0.001,0.997,"random forest, good wine (quality>=6)",accuracy,0.794,0.66
+mpg,214,178,6,6,"weight, horsepower, displacement, acceleration, cylinders, origin",0.001,0.778,random forest regression of fuel economy (mpg),mean absolute error (mpg),1.65,5.17
+control,2449,2449,11,0,,0.5564,0.495,none,,,
