@@ -12,7 +12,7 @@ Driftcheck tells you whether new data has drifted away from the data a model was
 |---|---|---|
 | Kolmogorov–Smirnov | each number column | did the column's distribution change? |
 | Chi-square | each text column, and number columns with 10 or fewer distinct values | did the share of each category change? |
-| Population Stability Index | each column | how big is the change? (small below 0.1, moderate 0.1–0.2, large above 0.2) |
+| Population Stability Index | each column | how big is the change? (small below 0.1, moderate 0.1–0.2, large above 0.2), compared with the PSI that random re-splits of the same files reach ("by chance") |
 | Domain classifier | whole rows | can a random forest tell old rows from new ones? (held-out AUC and p-value) |
 | MMD permutation test | whole rows | did whole rows change, including how columns relate? |
 
@@ -60,7 +60,7 @@ Example data: `python examples/make_example_data.py`, then `python examples/quic
 
 ## Validation
 
-`paper/validation/run_validation.py` measures the false-alarm rate on 200 random splits of unchanged data and the detection rate for synthetic shifts of growing size; `paper/case_studies/run_cases.py` reproduces the case studies in the paper. Results are saved next to the scripts.
+`paper/validation/run_validation.py` measures the false-alarm rate on 200 random splits of unchanged data and the detection rate for synthetic shifts of growing size; `paper/validation/check_mmd_frouros.py` checks the MMD against the Frouros implementation; `paper/case_studies/run_cases.py` reproduces the case studies in the paper. Results are saved next to the scripts.
 
 ## Reproducibility
 

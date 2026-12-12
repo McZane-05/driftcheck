@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (2026-12-11)
+
+- Each column now has a chance level for PSI (`psi_chance`): the 95th percentile of PSI over 200 random re-splits of the two files. The window shows "by chance" when the real PSI is no bigger, so a large-looking PSI from small files is not mistaken for a real change
+
 ## 0.3.0 (2026-12-12)
 
 - One multiple-testing correction across every test (all columns plus the two whole-row tests): Holm by default, Benjamini-Hochberg or none as options (`check_drift(..., correction="holm")`)
@@ -9,7 +13,7 @@
 - PSI is shown as an effect size in words (small, moderate, large) and no longer flags columns on its own
 - Window: drifted rows stay red when selected and carry a warning sign, a Direction column, dashed lines at the old and new averages on the chart, progress bar empty until a check starts
 - `check_drift` accepts pandas tables as well as file names
-- 19 tests, including checks against scipy and a simulated false-alarm test
+- 20 tests, including checks against scipy and a simulated false-alarm test
 - Validation experiments in `paper/validation/`
 
 ## 0.2.0 (2026-11-28)

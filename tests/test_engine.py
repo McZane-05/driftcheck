@@ -154,3 +154,14 @@ def test_correction_stops_false_flags_with_many_columns():    # 20 unchanged col
 	table=column_tests(old, new)
 	assert (adjust(table["p_value"], "holm")<0.05).sum()<=(table["p_value"]<0.05).sum()
 	assert (adjust(table["p_value"], "holm")<0.05).sum()==0
+
+
+
+def test_psi_chance_level_falls_with_more_rows():   # small files give big PSI values by luck alone; big files don't
+	rng=np.random.default_rng(2)
+	small=column_tests(pd.DataFrame({"x": rng.normal(size=100)}), pd.DataFrame({"x": rng.normal(size=100)}))
+	big=column_tests(pd.DataFrame({"x": rng.normal(size=3000)}), pd.DataFrame({"x": rng.normal(size=3000)}))
+	assert big["psi_chance"][0]<small["psi_chance"][0]
+	assert big["psi"][0]<=big["psi_chance"][0]          # unchanged data stays within chance
+	shifted=column_tests(pd.DataFrame({"x": rng.normal(size=3000)}), pd.DataFrame({"x": rng.normal(1, 1, 3000)}))
+	assert shifted["psi"][0]>shifted["psi_chance"][0]     # a real shift goes well past it

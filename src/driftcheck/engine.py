@@ -45,6 +45,16 @@ def category_counts(old, new):  # counts every category seen in either file
 	return [[old.count(c) for c in cats], [new.count(c) for c in cats]]
 
 
+def psi_chance(old, new, groups, rounds=200):  # the PSI that chance alone reaches with files this size
+	rng=np.random.default_rng(SEED)
+	both=np.concatenate([old, new])
+	values=[]
+	for _ in range(rounds):  # mix the two files, split them again at random, measure PSI
+		mixed=rng.permutation(both)
+		values.append(psi(groups(mixed[:len(old)], mixed[len(old):])))
+	return np.percentile(values, 95)  # 95 out of 100 random splits stay below this
+
+
 def adjust(p_values, method="holm"):  # multiple-testing correction: "holm" (default), "bh" or "none"
 	p=np.asarray(p_values, dtype=float)
 	m=len(p)
@@ -71,14 +81,18 @@ def column_tests(old_df, new_df):  # KS for number columns, chi-square for text 
 		if numeric and pd.concat([old, new]).nunique()>FEW_VALUES:
 			test="KS"
 			p=stats.ks_2samp(old, new).pvalue
-			table=number_groups(old, new)
+			groups=number_groups
+			table=groups(old, new)
 		else:
 			test="Chi2"
-			table=category_counts(old, new)
+			groups=category_counts
+			table=groups(old, new)
 			p=stats.chi2_contingency(table).pvalue if len(table[0])>1 else 1.0  # one category in both files = nothing to compare
 		value=psi(table)
+		chance=psi_chance(old.to_numpy(), new.to_numpy(), groups)
 		results.append({
 			"column": col, "test": test, "p_value": p, "psi": value, "size": psi_size(value),
+			"psi_chance": chance,  # a PSI at or below this could be luck; small files give a high chance level
 			"old_mean": old.mean() if numeric else np.nan,  # the direction of the change, for number columns
 			"new_mean": new.mean() if numeric else np.nan,
 		})

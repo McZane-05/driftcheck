@@ -120,9 +120,15 @@ def show_results(table, summary):
 		results.delete(row)
 	for _, r in table.sort_values("psi", ascending=False).iterrows():  # biggest change first
 		results.insert("", "end",
-			values=(r["column"], r["test"], f"{r['p_adjusted']:.4f}", f"{r['size']} ({r['psi']:.2f})", direction(r),
+			values=(r["column"], r["test"], f"{r['p_adjusted']:.4f}", change_size(r), direction(r),
 				"⚠ Yes" if r["changed"] else "No"),  # a symbol too, so a drifted row stands out even when selected
 			tags=("drift",) if r["changed"] else ("ok",))
+
+
+def change_size(r):  # PSI in words; a PSI that random splits of files this size also reach is shown as "by chance"
+	if r["psi"]<=r["psi_chance"]:
+		return f"by chance ({r['psi']:.2f})"
+	return f"{r['size']} ({r['psi']:.2f})"
 
 
 def direction(r):  # which way a number column moved, in words
@@ -322,7 +328,7 @@ table_box=tk.Frame(table_card, bg=CARD)
 table_box.pack(fill="both", expand=True, padx=16, pady=(0, 16))
 columns=("column", "test", "p_value", "size", "direction", "drift")
 results=ttk.Treeview(table_box, columns=columns, show="headings", height=8)
-for c, title, width in zip(columns, ("Column", "Test", "p (adj.)", "Change (PSI)", "Direction", "Drift"), (130, 50, 95, 125, 110, 65)):
+for c, title, width in zip(columns, ("Column", "Test", "p (adj.)", "Change (PSI)", "Direction", "Drift"), (120, 50, 85, 140, 115, 65)):
 	results.heading(c, text=title)
 	results.column(c, width=width, anchor="w" if c=="column" else "center")
 results.tag_configure("drift", foreground=RED)  # drifted rows in red

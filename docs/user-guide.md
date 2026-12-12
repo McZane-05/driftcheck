@@ -31,7 +31,7 @@ The table has one row per column, the biggest change first. Changed columns are 
 
 - **Test**: KS for number columns, chi-square for text columns and for number columns with 10 or fewer different values.
 - **p (adj.)**: the corrected p-value. Below 0.05 means the column changed.
-- **Change (PSI)**: the size of the change in words. Small is below 0.1, moderate is 0.1 to 0.2, large is above 0.2. With big files a column can be flagged even when the change is small: the change is real but may not matter.
+- **Change (PSI)**: the size of the change in words. Small is below 0.1, moderate is 0.1 to 0.2, large is above 0.2. With big files a column can be flagged even when the change is small: the change is real but may not matter. With small files PSI can be large by luck alone, so Driftcheck also mixes the two files, splits them again at random 200 times, and shows **by chance** when the real PSI is no bigger than what those random splits reach.
 - **Direction**: whether the new values are higher or lower on average (number columns only).
 - **Drift**: ⚠ Yes if the corrected p-value is below 0.05.
 
